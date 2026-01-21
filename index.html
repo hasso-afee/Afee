@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Afee 💙</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg, #0a3d62, #1e90ff);
+    color: white;
+    overflow: hidden;
+  }
+
+  .center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+  }
+
+  input {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    margin-top: 10px;
+  }
+
+  button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: pink;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  #content {
+    display: none;
+    z-index: 2;
+  }
+
+  h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+  }
+
+  iframe {
+    margin-top: 20px;
+    border-radius: 12px;
+  }
+
+  /* Dalga animasyonu */
+  .wave {
+    position: absolute;
+    bottom: 0;
+    width: 200%;
+    height: 200px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 100%;
+    animation: wave 8s infinite linear;
+  }
+
+  .wave2 {
+    bottom: -60px;
+    animation-duration: 12s;
+    opacity: 0.3;
+  }
+
+  @keyframes wave {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Kalpler */
+  .heart {
+    position: absolute;
+    color: pink;
+    font-size: 20px;
+    animation: float 6s infinite;
+  }
+
+  @keyframes float {
+    0% { bottom: 0; opacity: 1; }
+    100% { bottom: 100vh; opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<div id="login" class="center">
+  <h1>Private 💙</h1>
+  <p>Password</p>
+  <input type="password" id="pass">
+  <button onclick="check()">Enter</button>
+</div>
+
+<div id="content" class="center">
+  <h1>Afee 💙</h1>
+  <p>Only for you</p>
+
+  <iframe
+    src="https://open.spotify.com/embed/track/4MvfijOnkmN0FPiVtqek3i"
+    width="300"
+    height="80"
+    frameborder="0"
+    allow="encrypted-media">
+  </iframe>
+</div>
+
+<div class="wave"></div>
+<div class="wave wave2"></div>
+
+<script>
+  function check() {
+    const p = document.getElementById("pass").value;
+    if (p === "pinko") {
+      document.getElementById("login").style.display = "none";
+      document.getElementById("content").style.display = "flex";
+      hearts();
+    } else {
+      alert("Wrong password");
+    }
+  }
+
+  function hearts() {
+    setInterval(() => {
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.innerHTML = "💙";
+      h.style.left = Math.random() * 100 + "vw";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 6000);
+    }, 500);
+  }
+</script>
+
+</body>
+</html>
